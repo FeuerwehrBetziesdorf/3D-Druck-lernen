@@ -3,6 +3,8 @@
 Kurze Erklärungen rund um den 3D-Druck, gemacht zum Lesen auf dem Handy.
 Jedes Nugget beginnt mit **„In 30 Sekunden“** und endet mit einem **„Merke“**.
 
+📱 **Alles auf einer Seite:** [Lernnuggets als Webseite](https://feuerwehrbetziesdorf.github.io/3d-druck-lernen/)
+
 **Neu hier?** Lies in dieser Reihenfolge:
 1. [Wie funktioniert ein 3D-Drucker?](grundlagen/wie-funktioniert-3d-druck.md)
 2. [Filamente im Vergleich](filamente/vergleich.md)
@@ -10,6 +12,11 @@ Jedes Nugget beginnt mit **„In 30 Sekunden“** und endet mit einem **„Merke
 4. [Was ist Code-CAD?](code-cad/was-ist-code-cad.md)
 
 ---
+
+## 🛒 Kaufberatung
+| Nugget | Kurz |
+|---|---|
+| [Welcher Drucker?](kaufen/kaufberatung.md) | Prusa CORE One, Bambu P1S, Elegoo Centauri Carbon |
 
 ## 🧵 Filamente
 | Nugget | Kurz |

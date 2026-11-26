@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D-Druck lernen</title>
+<meta name="description" content="Kurze Lernnuggets rund um den 3D-Druck: Filamente, Grundbegriffe, Code-CAD, Fehler, Kaufberatung.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🖨️</text></svg>">
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--fg:#1f2421;--muted:#5f6b64;--line:#e3dfd6;--accent:#2f6f4e;--accent-soft:#e3efe7;--code:#f0ede6;--quote:#fff6dc;--quote-line:#e0b740}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141816;--card:#1d2320;--fg:#e8ece9;--muted:#9aa8a0;--line:#2e3632;--accent:#6fc196;--accent-soft:#22342b;--code:#252c28;--quote:#2d2a1d;--quote-line:#b8952e}}
+:root[data-theme="dark"]{--bg:#141816;--card:#1d2320;--fg:#e8ece9;--muted:#9aa8a0;--line:#2e3632;--accent:#6fc196;--accent-soft:#22342b;--code:#252c28;--quote:#2d2a1d;--quote-line:#b8952e}
+*{box-sizing:border-box}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+header{padding:28px 16px 8px;max-width:760px;margin:0 auto}
+header h1{margin:0 0 4px;font-size:1.7rem}
+header p{margin:0;color:var(--muted)}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px}
+.bar .in{max-width:760px;margin:0 auto}
+#q{width:100%;padding:10px 12px;font-size:16px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg)}
+nav{display:flex;gap:8px;overflow-x:auto;padding-top:8px;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:none;padding:5px 11px;border-radius:999px;background:var(--accent-soft);color:var(--accent);text-decoration:none;font-size:.88rem;font-weight:600}
+main{max-width:760px;margin:0 auto;padding:8px 16px 60px}
+h2{font-size:1.2rem;margin:28px 0 10px}
+.nug{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:0 0 10px;overflow:hidden}
+.nug summary{cursor:pointer;list-style:none;padding:13px 40px 13px 14px;position:relative}
+.nug summary::-webkit-details-marker{display:none}
+.nug summary::after{content:"+";position:absolute;right:14px;top:10px;font-size:1.4rem;color:var(--muted)}
+.nug[open] summary::after{content:"–"}
+.nug .t{display:block;font-weight:650}
+.nug .d{display:block;color:var(--muted);font-size:.9rem}
+.body{padding:0 14px 12px;border-top:1px solid var(--line)}
+.body h2{font-size:1.05rem;margin:20px 0 6px}
+.body h3{font-size:1rem;margin:16px 0 4px}
+.tw{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;font-size:.9rem;min-width:100%}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--accent-soft)}
+thead:not(:has(th:not(:empty))){display:none}
+pre{background:var(--code);padding:10px;border-radius:8px;overflow-x:auto;font-size:.82rem;line-height:1.4}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--code);padding:1px 4px;border-radius:4px;font-size:.88em}
+pre code{background:none;padding:0}
+blockquote{margin:12px 0;padding:8px 12px;background:var(--quote);border-left:4px solid var(--quote-line);border-radius:6px}
+blockquote p{margin:0}
+a{color:var(--accent)}
+.up{font-size:.85rem;margin:14px 0 0}
+.hide{display:none}
+footer{color:var(--muted);font-size:.85rem;max-width:760px;margin:0 auto;padding:0 16px 40px}
+</style>
+</head>
+<body>
+<header>
+<h1>🖨️ 3D-Druck lernen</h1>
+<p>Kurze Lernnuggets: jedes mit „In 30 Sekunden“ und „Merke“. Antippen zum Aufklappen.</p>
+</header>
+<div class="bar"><div class="in">
+<input id="q" type="search" placeholder="Suchen, z. B. PETG, Warping, Düse …" aria-label="Suchen">
+<nav>{{NAV}}</nav>
+</div></div>
+<main>
+{{CONTENT}}
+</main>
+<footer>Alle Werte sind Richtwerte. Im Zweifel gelten die Angaben auf der Filamentspule bzw. vom Hersteller.</footer>
+<script>
+function openHash(){var h=location.hash.slice(1);if(!h)return;var el=document.getElementById(h);if(el&&el.tagName==="DETAILS"){el.open=true;setTimeout(function(){el.scrollIntoView({block:"start"})},0)}}
+window.addEventListener("hashchange",openHash);openHash();
+var q=document.getElementById("q");
+q.addEventListener("input",function(){var v=q.value.trim().toLowerCase();
+document.querySelectorAll("section").forEach(function(s){var any=false;
+s.querySelectorAll(".nug").forEach(function(n){var hit=!v||n.textContent.toLowerCase().indexOf(v)>-1;n.classList.toggle("hide",!hit);if(hit)any=true;if(v&&hit)n.open=true;if(!v)n.open=false});
+s.classList.toggle("hide",!any)})});
+</script>
+</body>
+</html>

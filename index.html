@@ -1,0 +1,1608 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D-Druck lernen</title>
+<meta name="description" content="Kurze Lernnuggets rund um den 3D-Druck: Filamente, Grundbegriffe, Code-CAD, Fehler, Kaufberatung.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🖨️</text></svg>">
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--fg:#1f2421;--muted:#5f6b64;--line:#e3dfd6;--accent:#2f6f4e;--accent-soft:#e3efe7;--code:#f0ede6;--quote:#fff6dc;--quote-line:#e0b740}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141816;--card:#1d2320;--fg:#e8ece9;--muted:#9aa8a0;--line:#2e3632;--accent:#6fc196;--accent-soft:#22342b;--code:#252c28;--quote:#2d2a1d;--quote-line:#b8952e}}
+:root[data-theme="dark"]{--bg:#141816;--card:#1d2320;--fg:#e8ece9;--muted:#9aa8a0;--line:#2e3632;--accent:#6fc196;--accent-soft:#22342b;--code:#252c28;--quote:#2d2a1d;--quote-line:#b8952e}
+*{box-sizing:border-box}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+header{padding:28px 16px 8px;max-width:760px;margin:0 auto}
+header h1{margin:0 0 4px;font-size:1.7rem}
+header p{margin:0;color:var(--muted)}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px}
+.bar .in{max-width:760px;margin:0 auto}
+#q{width:100%;padding:10px 12px;font-size:16px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg)}
+nav{display:flex;gap:8px;overflow-x:auto;padding-top:8px;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:none;padding:5px 11px;border-radius:999px;background:var(--accent-soft);color:var(--accent);text-decoration:none;font-size:.88rem;font-weight:600}
+main{max-width:760px;margin:0 auto;padding:8px 16px 60px}
+h2{font-size:1.2rem;margin:28px 0 10px}
+.nug{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:0 0 10px;overflow:hidden}
+.nug summary{cursor:pointer;list-style:none;padding:13px 40px 13px 14px;position:relative}
+.nug summary::-webkit-details-marker{display:none}
+.nug summary::after{content:"+";position:absolute;right:14px;top:10px;font-size:1.4rem;color:var(--muted)}
+.nug[open] summary::after{content:"–"}
+.nug .t{display:block;font-weight:650}
+.nug .d{display:block;color:var(--muted);font-size:.9rem}
+.body{padding:0 14px 12px;border-top:1px solid var(--line)}
+.body h2{font-size:1.05rem;margin:20px 0 6px}
+.body h3{font-size:1rem;margin:16px 0 4px}
+.tw{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;font-size:.9rem;min-width:100%}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--accent-soft)}
+thead:not(:has(th:not(:empty))){display:none}
+pre{background:var(--code);padding:10px;border-radius:8px;overflow-x:auto;font-size:.82rem;line-height:1.4}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--code);padding:1px 4px;border-radius:4px;font-size:.88em}
+pre code{background:none;padding:0}
+blockquote{margin:12px 0;padding:8px 12px;background:var(--quote);border-left:4px solid var(--quote-line);border-radius:6px}
+blockquote p{margin:0}
+a{color:var(--accent)}
+.up{font-size:.85rem;margin:14px 0 0}
+.hide{display:none}
+footer{color:var(--muted);font-size:.85rem;max-width:760px;margin:0 auto;padding:0 16px 40px}
+</style>
+</head>
+<body>
+<header>
+<h1>🖨️ 3D-Druck lernen</h1>
+<p>Kurze Lernnuggets: jedes mit „In 30 Sekunden“ und „Merke“. Antippen zum Aufklappen.</p>
+</header>
+<div class="bar"><div class="in">
+<input id="q" type="search" placeholder="Suchen, z. B. PETG, Warping, Düse …" aria-label="Suchen">
+<nav><a href="#s0">🛒 Kaufberatung</a><a href="#s1">🧵 Filamente</a><a href="#s2">⚙️ Grundbegriffe</a><a href="#s3">💻 Code-CAD (Modelle mit Claude)</a><a href="#s4">🛠️ Fehler &amp; Lösungen</a><a href="#s5">🚜 Für den Hof</a><a href="#s6">📖 Nachschlagen</a></nav>
+</div></div>
+<main>
+<section id="s0"><h2>🛒 Kaufberatung</h2><details class="nug" id="n-kaufen-kaufberatung">
+<summary><span class="t">Kaufberatung: Welcher Drucker?</span><span class="d">Prusa CORE One, Bambu P1S, Elegoo Centauri Carbon</span></summary>
+<div class="body"><p><strong>In 30 Sekunden:</strong> Für deinen Hof brauchst du einen Drucker, der <strong>zuverlässig</strong> läuft und auch <strong>ASA</strong> für draußen kann. Dafür ist ein <strong>geschlossener Bauraum</strong> (Gehäuse) wichtig. Drei Geräte passen gut, je nach Budget.</p>
+<h2>Die Empfehlungen</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Prusa CORE One</th>
+<th>Bambu Lab P1S</th>
+<th>Elegoo Centauri Carbon</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rolle</td>
+<td><strong>Empfehlung</strong></td>
+<td>Alternative</td>
+<td>Preis-Tipp</td>
+</tr>
+<tr>
+<td>Preis (ca.)</td>
+<td>1.200–1.300 € (fertig montiert)</td>
+<td>ca. 580 €, mit AMS ca. 750 €</td>
+<td>ca. 300 €</td>
+</tr>
+<tr>
+<td>Geschlossen</td>
+<td>✅ ja</td>
+<td>✅ ja</td>
+<td>✅ ja</td>
+</tr>
+<tr>
+<td>Beheizter Bauraum</td>
+<td>✅</td>
+<td>❌ (nur passiv warm)</td>
+<td>❌</td>
+</tr>
+<tr>
+<td>ASA für draußen</td>
+<td>✅ sehr gut</td>
+<td>✅ gut</td>
+<td>🟡 möglich, eher kleine Teile</td>
+</tr>
+<tr>
+<td>Einsteigerfreundlich</td>
+<td>✅</td>
+<td>✅✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Reparierbar / Ersatzteile</td>
+<td>✅✅ offen, gut dokumentiert</td>
+<td>🟡</td>
+<td>🟡 kleineres Ökosystem</td>
+</tr>
+<tr>
+<td>Mehrfarbig</td>
+<td>mit Zusatz (MMU)</td>
+<td>mit <strong>AMS</strong></td>
+<td>nein</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Kurz begründet</h2>
+<h3>🥇 Prusa CORE One – die Empfehlung</h3>
+<p>Am <strong>stabilsten und langlebigsten</strong>, sehr gut zu reparieren, offene Software. Der geschlossene, beheizte Bauraum ist ideal für <strong>ASA</strong> und damit für Teile, die draußen auf dem Hof hängen. Teuer, aber ein Gerät für viele Jahre.</p>
+<h3>🥈 Bambu Lab P1S – die bequeme Alternative</h3>
+<p><strong>Sehr einsteigerfreundlich und zuverlässig</strong>, druckt schnell und fast ohne Einstellarbeit. Mit <strong>AMS</strong> sind mehrere Farben/Materialien automatisch möglich. Nachteil: eher <strong>geschlossenes System</strong> mit Cloud-Anbindung, eigene Ersatzteile.</p>
+<h3>🥉 Elegoo Centauri Carbon – der Preis-Tipp</h3>
+<p>Erstaunlich viel Drucker für ca. 300 €, geschlossen und schnell. Aber <strong>kein beheizter Bauraum</strong> und ein <strong>kleineres Ökosystem</strong> (Zubehör, Community, Ersatzteile).</p>
+<h2>Was du zusätzlich brauchst</h2>
+<ul>
+<li><strong>Digitaler Messschieber</strong> (ca. 20–30 €) → <a href="#n-grundlagen-kalibrierung">Kalibrierung</a></li>
+<li><strong>Filament zum Start:</strong> je 1 kg PLA (zum Lernen), PETG und ASA</li>
+<li><strong>Filament-Trockner oder Trockenbox</strong> (ca. 40–80 €) → <a href="#n-filamente-lagerung-trocknen">Lagern &amp; Trocknen</a></li>
+<li><strong>Gehärtete Düse</strong>, falls du CF-Filament drucken willst → <a href="#n-grundlagen-duese">Düse</a></li>
+<li>Isopropanol, Spülmittel, Seitenschneider, Spachtel</li>
+</ul>
+<h2>Quellen</h2>
+<ul>
+<li>Tom's Hardware, Bestenliste 3D-Drucker (Stand 21.10.2026)</li>
+<li>3d-druck-guide, Druckervergleich (Stand 24.11.2026)</li>
+<li>Ein Test der Stiftung Warentest war nicht zu finden.</li>
+</ul>
+<p><em>Preise schwanken. Vor dem Kauf aktuelle Preise und Angebote prüfen.</em></p>
+<h2>Merke</h2>
+<blockquote>
+<p>Langfristig und für ASA: <strong>Prusa CORE One</strong>. Am bequemsten: <strong>Bambu P1S</strong>. Günstig: <strong>Elegoo Centauri Carbon</strong>.</p>
+</blockquote><p class="up"><a href="#s0">↑ 🛒 Kaufberatung</a></p></div></details></section>
+<section id="s1"><h2>🧵 Filamente</h2><details class="nug" id="n-filamente-vergleich">
+<summary><span class="t">Filamente im Vergleich – welches nehme ich?</span><span class="d">Schnellentscheidung + Tabelle</span></summary>
+<div class="body"><h2>Schnellentscheidung</h2>
+<ol>
+<li><strong>Nur drinnen, nur ausprobieren?</strong> → <a href="#n-filamente-pla">PLA</a></li>
+<li><strong>Robust, wird nass, mal etwas Sonne?</strong> → <a href="#n-filamente-petg">PETG</a></li>
+<li><strong>Dauerhaft draußen in der Sonne?</strong> → <a href="#n-filamente-asa-abs">ASA</a></li>
+<li><strong>Muss flexibel sein?</strong> → <a href="#n-filamente-tpu">TPU</a></li>
+<li><strong>Muss sehr steif/fest sein?</strong> → <a href="#n-filamente-carbon-cf">PETG-CF oder PA-CF</a></li>
+</ol>
+<h2>Tabelle</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>PLA</th>
+<th>PETG</th>
+<th>ASA</th>
+<th>TPU</th>
+<th>PA-CF</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Einfach zu drucken</td>
+<td>⭐⭐⭐⭐⭐</td>
+<td>⭐⭐⭐⭐</td>
+<td>⭐⭐⭐</td>
+<td>⭐⭐⭐</td>
+<td>⭐⭐</td>
+</tr>
+<tr>
+<td>Hitze (ca.)</td>
+<td>55 °C</td>
+<td>75 °C</td>
+<td>95 °C</td>
+<td>80 °C</td>
+<td>150 °C+</td>
+</tr>
+<tr>
+<td>UV / Sonne</td>
+<td>❌</td>
+<td>🟡</td>
+<td>✅</td>
+<td>🟡</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>Wasser</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+<td>🟡 (quillt leicht)</td>
+</tr>
+<tr>
+<td>Zäh / bricht nicht</td>
+<td>❌ spröde</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Gehäuse nötig</td>
+<td>nein</td>
+<td>nein</td>
+<td>ja</td>
+<td>nein</td>
+<td>empfohlen</td>
+</tr>
+<tr>
+<td>Gehärtete Düse</td>
+<td>nein</td>
+<td>nein</td>
+<td>nein</td>
+<td>nein</td>
+<td><strong>ja</strong></td>
+</tr>
+<tr>
+<td>Preis pro kg (ca.)</td>
+<td>15–25 €</td>
+<td>15–25 €</td>
+<td>20–30 €</td>
+<td>25–40 €</td>
+<td>50–90 €</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Werte sind grobe Richtwerte. Genaue Angaben stehen auf der Spule bzw. im Datenblatt des Herstellers.</em></p><p class="up"><a href="#s1">↑ 🧵 Filamente</a></p></div></details><details class="nug" id="n-filamente-pla">
+<summary><span class="t">PLA – das Einsteiger-Filament</span><span class="d">einfach, für drinnen</span></summary>
+<div class="body"><p><strong>In 30 Sekunden:</strong> PLA ist das einfachste Filament. Es druckt sauber, riecht kaum, verzieht sich fast nie. Aber: Es wird schon ab etwa <strong>55–60 °C weich</strong>. Für draußen in der Sonne ist es deshalb nicht gut geeignet.</p>
+<h2>Steckbrief</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Düse</td>
+<td>190–220 °C</td>
+</tr>
+<tr>
+<td>Druckbett</td>
+<td>50–60 °C</td>
+</tr>
+<tr>
+<td>Gehäuse nötig?</td>
+<td>Nein</td>
+</tr>
+<tr>
+<td>Wärmebeständig bis</td>
+<td>ca. 55 °C</td>
+</tr>
+<tr>
+<td>Schwierigkeit</td>
+<td>⭐ sehr leicht</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Gut für</h2>
+<ul>
+<li>Prototypen: „Passt das Teil überhaupt?“</li>
+<li>Halter, Boxen, Schilder für <strong>drinnen</strong> (Werkstatt, Büro, Stall-Innenraum ohne Sonne)</li>
+<li>Lernen und Ausprobieren</li>
+</ul>
+<h2>Nicht gut für</h2>
+<ul>
+<li>Teile im Auto, in der Sonne, an dunklen Flächen (eine schwarze Fläche im Sommer wird schnell 60 °C+)</li>
+<li>Teile, die sich biegen müssen – PLA ist eher spröde und bricht statt nachzugeben</li>
+</ul>
+<h2>Varianten</h2>
+<ul>
+<li><strong>PLA+ / PLA Pro:</strong> etwas zäher, weniger spröde</li>
+<li><strong>Silk-PLA:</strong> glänzend, schön, aber schwächer</li>
+<li><strong>Matt-PLA:</strong> versteckt Schichtlinien gut</li>
+</ul>
+<h2>Merke</h2>
+<blockquote>
+<p>PLA zum Lernen und für drinnen. Für draußen → <a href="#n-filamente-petg">PETG</a> oder <a href="#n-filamente-asa-abs">ASA</a>.</p>
+</blockquote><p class="up"><a href="#s1">↑ 🧵 Filamente</a></p></div></details><details class="nug" id="n-filamente-petg">
+<summary><span class="t">PETG – der robuste Allrounder</span><span class="d">robust, wasserfest, Allrounder</span></summary>
+<div class="body"><p><strong>In 30 Sekunden:</strong> PETG ist das Material aus dem Plastikflaschen bestehen (in leicht abgewandelter Form). Es ist <strong>zäh, wasserfest, chemikalienbeständig</strong> und hält bis etwa <strong>75–80 °C</strong>. Für viele Teile auf dem Hof die beste Wahl, wenn sie nicht dauerhaft in praller Sonne liegen.</p>
+<h2>Steckbrief</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Düse</td>
+<td>230–250 °C</td>
+</tr>
+<tr>
+<td>Druckbett</td>
+<td>70–85 °C</td>
+</tr>
+<tr>
+<td>Gehäuse nötig?</td>
+<td>Nein</td>
+</tr>
+<tr>
+<td>Wärmebeständig bis</td>
+<td>ca. 75 °C</td>
+</tr>
+<tr>
+<td>UV-Beständigkeit</td>
+<td>mittel (wird über Jahre spröder)</td>
+</tr>
+<tr>
+<td>Schwierigkeit</td>
+<td>⭐⭐ leicht</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Gut für</h2>
+<ul>
+<li>Halterungen, Clips, Abdeckungen, Kabelführungen</li>
+<li>Teile, die nass werden (Regen, Abspritzen)</li>
+<li>Teile, die etwas nachgeben sollen statt zu brechen</li>
+</ul>
+<h2>Typische Eigenheiten</h2>
+<ul>
+<li><strong>Fäden ziehen (Stringing):</strong> PETG neigt zu feinen Spinnweben. Lässt sich mit Einzug (Retraction) und etwas niedrigerer Temperatur bändigen. → <a href="#n-fehler-typische-fehler">Fehler: Stringing</a></li>
+<li><strong>Klebt zu gut:</strong> Auf glatten PEI-Platten kann PETG so fest haften, dass es Stücke aus der Oberfläche reißt. Tipp: dünn <strong>Klebestift</strong> als Trennmittel auftragen oder strukturierte Platte nutzen.</li>
+<li><strong>Nimmt Feuchtigkeit auf:</strong> Feuchtes PETG knistert und blubbert beim Drucken. → <a href="#n-filamente-lagerung-trocknen">Lagerung &amp; Trocknen</a></li>
+</ul>
+<h2>Merke</h2>
+<blockquote>
+<p>PETG ist das „Arbeitstier“. Wenn du nicht weißt, welches Material – nimm PETG.</p>
+</blockquote><p class="up"><a href="#s1">↑ 🧵 Filamente</a></p></div></details><details class="nug" id="n-filamente-asa-abs">
+<summary><span class="t">ASA und ABS – für Hitze und Sonne</span><span class="d">hitze- und UV-fest, für draußen</span></summary>
+<div class="body"><p><strong>In 30 Sekunden:</strong> ABS kennst du von Lego-Steinen. <strong>ASA ist der wetterfeste Bruder von ABS</strong>: gleich robust, aber <strong>UV-beständig</strong>. Beide halten bis ca. <strong>95–100 °C</strong>. ASA ist das beste gängige Material für Teile, die <strong>dauerhaft draußen</strong> sind.</p>
+<h2>Steckbrief</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>ASA</th>
+<th>ABS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Düse</td>
+<td>240–260 °C</td>
+<td>240–260 °C</td>
+</tr>
+<tr>
+<td>Druckbett</td>
+<td>90–110 °C</td>
+<td>90–110 °C</td>
+</tr>
+<tr>
+<td>Wärmebeständig bis</td>
+<td>ca. 95 °C</td>
+<td>ca. 95 °C</td>
+</tr>
+<tr>
+<td>UV-beständig</td>
+<td>✅ ja</td>
+<td>❌ vergilbt, wird spröde</td>
+</tr>
+<tr>
+<td>Gehäuse nötig?</td>
+<td>Ja, dringend empfohlen</td>
+<td>Ja</td>
+</tr>
+<tr>
+<td>Schwierigkeit</td>
+<td>⭐⭐⭐ mittel</td>
+<td>⭐⭐⭐ mittel</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Gut für</h2>
+<ul>
+<li>Alles, was <strong>ganzjährig draußen</strong> hängt: Halter am Zaun, Abdeckungen, Schilder, Teile an Maschinen</li>
+<li>Teile in der Sonne oder nahe warmen Motoren</li>
+</ul>
+<h2>Worauf achten</h2>
+<ul>
+<li><strong>Verzug (Warping):</strong> ASA/ABS schrumpfen beim Abkühlen. Ecken heben sich vom Bett ab, hohe Teile reißen zwischen den Schichten. Dagegen hilft ein <strong>geschlossener Drucker</strong> (Gehäuse), damit die Luft warm bleibt, und kein Luftzug.</li>
+<li><strong>Dämpfe:</strong> Beim Drucken entstehen Styrol-Dämpfe – riecht unangenehm und ist nicht gesund. <strong>Raum lüften</strong>, nicht im Schlafzimmer drucken. Drucker mit Filter oder Abluft sind ideal.</li>
+<li><strong>Kühlung:</strong> Bauteillüfter nur schwach (ca. 0–30 %).</li>
+</ul>
+<h2>Merke</h2>
+<blockquote>
+<p>Dauerhaft draußen → <strong>ASA</strong>. Aber nur mit Gehäuse und guter Lüftung.</p>
+</blockquote><p class="up"><a href="#s1">↑ 🧵 Filamente</a></p></div></details><details class="nug" id="n-filamente-tpu">
+<summary><span class="t">TPU – das Gummi-Filament</span><span class="d">flexibel wie Gummi</span></summary>
+<div class="body"><p><strong>In 30 Sekunden:</strong> TPU ist <strong>flexibel wie Gummi</strong>. Daraus druckst du Dichtungen, Puffer, Schutzhüllen, rutschfeste Füße. Die Härte wird in <strong>Shore</strong> angegeben: <strong>95A</strong> ist üblich (wie eine Schuhsohle), 85A ist weicher.</p>
+<h2>Steckbrief</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Düse</td>
+<td>220–240 °C</td>
+</tr>
+<tr>
+<td>Druckbett</td>
+<td>40–60 °C</td>
+</tr>
+<tr>
+<td>Geschwindigkeit</td>
+<td>langsam (ca. 20–40 mm/s, bei neuen Druckern teils mehr)</td>
+</tr>
+<tr>
+<td>Gehäuse nötig?</td>
+<td>Nein</td>
+</tr>
+<tr>
+<td>Schwierigkeit</td>
+<td>⭐⭐⭐ mittel</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Gut für</h2>
+<ul>
+<li>Dichtungen, Stopfen, Kantenschutz</li>
+<li>Stoßdämpfer, Puffer an Türen und Toren</li>
+<li>Gerätefüße, Griffüberzüge, Schutzkappen</li>
+<li>Teile, die Vibration abfangen sollen</li>
+</ul>
+<h2>Worauf achten</h2>
+<ul>
+<li><strong>Direktantrieb (Direct Drive)</strong> am Druckkopf ist fast Pflicht. Bei Bowden-Druckern (Extruder weit weg vom Druckkopf) knickt das weiche Filament.</li>
+<li><strong>Langsam drucken</strong>, Einzug (Retraction) gering halten.</li>
+<li>TPU <strong>zieht Feuchtigkeit</strong> – vorher trocknen. → <a href="#n-filamente-lagerung-trocknen">Lagerung &amp; Trocknen</a></li>
+<li>Wie weich das Teil wird, steuerst du auch über <strong>Infill</strong>: wenig Infill = weicher.</li>
+</ul>
+<h2>Merke</h2>
+<blockquote>
+<p>TPU = Gummi. Langsam drucken, trocken halten.</p>
+</blockquote><p class="up"><a href="#s1">↑ 🧵 Filamente</a></p></div></details><details class="nug" id="n-filamente-carbon-cf">
+<summary><span class="t">CF-Filamente – mit Kohlefaser</span><span class="d">mit Kohlefaser, steif</span></summary>
+<div class="body"><p><strong>In 30 Sekunden:</strong> „CF“ heißt <strong>Carbon Fiber</strong>. Dem Kunststoff (z. B. PLA-CF, PETG-CF, PA-CF) sind winzige, kurze Kohlefaser-Schnipsel beigemischt. Das macht Teile <strong>steifer, maßhaltiger und matt</strong>. Aber: Die Fasern sind <strong>wie Schleifpapier</strong> für die Düse.</p>
+<h2>Was bringt’s?</h2>
+<ul>
+<li>✅ <strong>Steifer:</strong> Teile biegen sich weniger</li>
+<li>✅ <strong>Weniger Verzug:</strong> Die Fasern stabilisieren beim Abkühlen</li>
+<li>✅ <strong>Schöne matte Oberfläche</strong>, Schichtlinien kaum sichtbar</li>
+<li>⚠️ <strong>Nicht automatisch stärker!</strong> Oft sind CF-Teile sogar spröder bei Schlägen als das reine Material.</li>
+</ul>
+<h2>Die wichtigsten Sorten</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Sorte</th>
+<th>Grundlage</th>
+<th>Wofür</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PLA-CF</td>
+<td>PLA</td>
+<td>Optik, steife Teile drinnen</td>
+</tr>
+<tr>
+<td>PETG-CF</td>
+<td>PETG</td>
+<td>steife Teile, auch draußen</td>
+</tr>
+<tr>
+<td>ASA-CF</td>
+<td>ASA</td>
+<td>steif + UV-fest</td>
+</tr>
+<tr>
+<td><strong>PA-CF / PAHT-CF</strong></td>
+<td>Nylon</td>
+<td><strong>sehr fest</strong>, hitzebeständig – das „Profi“-Material für Maschinenteile</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Unbedingt beachten</h2>
+<ul>
+<li><strong>Gehärtete Düse</strong> (gehärteter Stahl) verwenden. Eine normale Messingdüse ist nach wenigen hundert Gramm ausgeschliffen. → <a href="#n-grundlagen-duese">Düse</a></li>
+<li>Mindestens <strong>0,4 mm Düse</strong>, besser 0,6 mm – sonst verstopft sie leichter.</li>
+<li><strong>PA-CF (Nylon)</strong> muss <strong>sehr trocken</strong> sein, am besten direkt aus dem Trockner drucken.</li>
+<li>Beim Schleifen: Staub nicht einatmen (Maske).</li>
+</ul>
+<h2>Merke</h2>
+<blockquote>
+<p>CF = steifer und hübscher, nicht automatisch stärker. Ohne gehärtete Düse: Finger weg.</p>
+</blockquote><p class="up"><a href="#s1">↑ 🧵 Filamente</a></p></div></details><details class="nug" id="n-filamente-metall-filament">
+<summary><span class="t">Metall-Filament – was steckt dahinter?</span><span class="d">Deko oder echtes Metall?</span></summary>
+<div class="body"><p><strong>In 30 Sekunden:</strong> Es gibt <strong>zwei sehr unterschiedliche Dinge</strong>, die „Metall-Filament“ heißen. Das eine ist Deko, das andere ergibt echte Metallteile – aber nur mit Industrie-Ofen.</p>
+<h2>1. Metallgefülltes PLA (Deko)</h2>
+<ul>
+<li>PLA mit Metallpulver (Bronze, Kupfer, Messing, Eisen, Stahl)</li>
+<li>Teile sind <strong>schwer, fühlen sich kühl an</strong>, lassen sich polieren und sogar patinieren (Eisen rostet!)</li>
+<li><strong>Festigkeit = wie PLA</strong>, also kein echtes Metall</li>
+<li>Schleift die Düse ab → gehärtete Düse empfohlen</li>
+<li>Gut für: Schilder, Deko, Gewichte, Geschenke</li>
+</ul>
+<h2>2. Sinter-Filament (echtes Metall)</h2>
+<ul>
+<li>z. B. Edelstahl 316L oder 17-4PH: über 80 % Metallpulver in einem Kunststoff-Binder</li>
+<li>Nach dem Druck wird der Binder <strong>entfernt (Entbindern)</strong> und das Teil im Ofen bei über 1.300 °C <strong>gesintert</strong></li>
+<li>Ergebnis: echtes Metallteil, schrumpft dabei um ca. 15–20 %</li>
+<li><strong>Zuhause nicht machbar</strong> – das Sintern übernimmt ein Dienstleister. Teuer und aufwendig.</li>
+</ul>
+<h2>Für den Hof</h2>
+<p>Brauchst du ein echtes Metallteil, ist meist günstiger:
+- online fräsen, lasern oder im <strong>Metall-3D-Druck</strong> fertigen lassen (Datei schickst du einfach hin)
+- oder ein Druckteil als <strong>Muster/Schablone</strong> drucken und damit zum Schlosser gehen</p>
+<h2>Merke</h2>
+<blockquote>
+<p>Metall-PLA = schwere Deko. Echtes Metall aus dem Drucker = Dienstleister.</p>
+</blockquote><p class="up"><a href="#s1">↑ 🧵 Filamente</a></p></div></details><details class="nug" id="n-filamente-weitere-materialien">
+<summary><span class="t">Weitere Materialien kurz erklärt</span><span class="d">Nylon, PC, PVA &amp; Co.</span></summary>
+<div class="body"><div class="tw"><table>
+<thead>
+<tr>
+<th>Material</th>
+<th>Was ist das?</th>
+<th>Wofür</th>
+<th>Schwierigkeit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>PA (Nylon)</strong></td>
+<td>sehr zäh, verschleißfest, gleitet gut</td>
+<td>Zahnräder, Buchsen, Scharniere</td>
+<td>⭐⭐⭐⭐ zieht extrem Feuchtigkeit</td>
+</tr>
+<tr>
+<td><strong>PC (Polycarbonat)</strong></td>
+<td>sehr schlagfest, hitzefest bis ca. 110 °C</td>
+<td>stark belastete Teile</td>
+<td>⭐⭐⭐⭐ heiß, Gehäuse nötig</td>
+</tr>
+<tr>
+<td><strong>PP (Polypropylen)</strong></td>
+<td>leicht, chemikalienfest, wie Joghurtbecher</td>
+<td>Behälter für Chemikalien</td>
+<td>⭐⭐⭐⭐ haftet schlecht</td>
+</tr>
+<tr>
+<td><strong>PVA / BVOH</strong></td>
+<td>wasserlöslich</td>
+<td>Stützmaterial, das man auswäscht</td>
+<td>⭐⭐⭐ nur mit Mehrfarb-/Zwei-Düsen-Drucker sinnvoll</td>
+</tr>
+<tr>
+<td><strong>HIPS</strong></td>
+<td>löslich in Limonen</td>
+<td>Stützmaterial für ABS</td>
+<td>⭐⭐⭐</td>
+</tr>
+<tr>
+<td><strong>Holz-PLA</strong></td>
+<td>PLA mit Holzmehl</td>
+<td>Optik, riecht nach Holz</td>
+<td>⭐⭐ kann Düse verstopfen</td>
+</tr>
+<tr>
+<td><strong>Glow-PLA</strong></td>
+<td>leuchtet im Dunkeln</td>
+<td>Markierungen, Lichtschalter finden</td>
+<td>⭐⭐ schleift die Düse</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Merke</h2>
+<blockquote>
+<p>Für den Anfang reichen <strong>PLA, PETG, ASA, TPU</strong>. Alles andere kommt später.</p>
+</blockquote><p class="up"><a href="#s1">↑ 🧵 Filamente</a></p></div></details><details class="nug" id="n-filamente-lagerung-trocknen">
+<summary><span class="t">Filament lagern und trocknen</span><span class="d">gegen feuchtes Filament</span></summary>
+<div class="body"><p><strong>In 30 Sekunden:</strong> Fast alle Filamente ziehen <strong>Feuchtigkeit aus der Luft</strong>. Feuchtes Filament druckt schlecht: Es <strong>knistert und blubbert</strong>, zieht Fäden, die Oberfläche wird rau und die Teile schwächer. Auf einem Hof mit Scheune und Stall ist die Luft oft feucht – also lohnt sich das Thema.</p>
+<h2>Lagern</h2>
+<ul>
+<li>Spulen in <strong>luftdichten Boxen</strong> oder Vakuumbeuteln</li>
+<li><strong>Trockenmittel</strong> dazu (Silica-Gel-Beutel, am besten mit Farbumschlag)</li>
+<li>Nicht in der kalten Scheune lagern, lieber im Haus</li>
+</ul>
+<h2>Trocknen</h2>
+<p>Mit einem <strong>Filament-Trockner</strong> (ca. 40–80 €) oder dem Backofen (ungenau, Vorsicht!).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Material</th>
+<th>Temperatur</th>
+<th>Dauer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PLA</td>
+<td>45–50 °C</td>
+<td>4–6 h</td>
+</tr>
+<tr>
+<td>PETG</td>
+<td>60–65 °C</td>
+<td>4–6 h</td>
+</tr>
+<tr>
+<td>ASA / ABS</td>
+<td>70–80 °C</td>
+<td>4 h</td>
+</tr>
+<tr>
+<td>TPU</td>
+<td>50–55 °C</td>
+<td>4–8 h</td>
+</tr>
+<tr>
+<td>PA / PA-CF</td>
+<td>70–80 °C</td>
+<td>8–12 h</td>
+</tr>
+</tbody>
+</table></div>
+<p>Manche Drucker haben Trockenboxen, aus denen man direkt druckt – sehr praktisch für Nylon und TPU.</p>
+<h2>Merke</h2>
+<blockquote>
+<p>Knistert es beim Drucken? → Filament ist feucht → trocknen.</p>
+</blockquote><p class="up"><a href="#s1">↑ 🧵 Filamente</a></p></div></details></section>
+<section id="s2"><h2>⚙️ Grundbegriffe</h2><details class="nug" id="n-grundlagen-wie-funktioniert-3d-druck">
+<summary><span class="t">Wie funktioniert ein 3D-Drucker?</span><span class="d">vom Modell zum Teil</span></summary>
+<div class="body"><p><strong>In 30 Sekunden:</strong> Ein normaler Heim-3D-Drucker (Fachbegriff <strong>FDM</strong> oder <strong>FFF</strong>) ist im Grunde eine <strong>computergesteuerte Heißklebepistole</strong>. Ein Kunststoff-Draht (das <strong>Filament</strong>) wird geschmolzen und Schicht für Schicht auf eine Platte gelegt, bis das Teil fertig ist.</p>
+<h2>Der Weg vom Gedanken zum Teil</h2>
+<ol>
+<li><strong>Modell erstellen</strong> – am Computer, z. B. mit Code-CAD (OpenSCAD). → <a href="#n-code-cad-was-ist-code-cad">Code-CAD</a></li>
+<li><strong>STL-Datei exportieren</strong> – die 3D-Form als Datei</li>
+<li><strong>Slicen</strong> – der Slicer zerlegt das Modell in Schichten und erzeugt Anweisungen für den Drucker. → <a href="#n-grundlagen-slicer">Slicer</a></li>
+<li><strong>Drucken</strong> – der Drucker baut das Teil Schicht für Schicht</li>
+<li><strong>Nacharbeiten</strong> – Stützen entfernen, ggf. schleifen, bohren, Gewindeeinsätze setzen</li>
+</ol>
+<h2>Die wichtigsten Bauteile</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Teil</th>
+<th>Was es macht</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Extruder</strong></td>
+<td>schiebt das Filament vorwärts</td>
+</tr>
+<tr>
+<td><strong>Hotend</strong></td>
+<td>schmilzt das Filament (Heizblock + Düse)</td>
+</tr>
+<tr>
+<td><strong>Düse</strong></td>
+<td>kleines Loch, meist 0,4 mm, aus dem der Kunststoff kommt → <a href="#n-grundlagen-duese">Düse</a></td>
+</tr>
+<tr>
+<td><strong>Druckbett</strong></td>
+<td>beheizte Platte, auf der das Teil wächst → <a href="#n-grundlagen-druckbett">Druckbett</a></td>
+</tr>
+<tr>
+<td><strong>Bauteillüfter</strong></td>
+<td>kühlt den frischen Kunststoff</td>
+</tr>
+<tr>
+<td><strong>Gehäuse</strong> (optional)</td>
+<td>hält Wärme drin – wichtig für ASA/ABS</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Bauformen kurz</h2>
+<ul>
+<li><strong>Bettschubser (Bed Slinger):</strong> Bett fährt vor und zurück. Günstig, offen.</li>
+<li><strong>CoreXY:</strong> Bett fährt nur nach unten, Kopf flitzt oben herum. Schneller, oft mit Gehäuse.</li>
+</ul>
+<h2>Merke</h2>
+<blockquote>
+<p>Filament rein → schmelzen → Schicht für Schicht ablegen. Alles andere sind Details.</p>
+</blockquote><p class="up"><a href="#s2">↑ ⚙️ Grundbegriffe</a></p></div></details><details class="nug" id="n-grundlagen-slicer">
+<summary><span class="t">Der Slicer</span><span class="d">Modell in Schichten zerlegen</span></summary>
+<div class="body"><p><strong>In 30 Sekunden:</strong> Der Slicer ist ein Programm am Computer, das dein 3D-Modell (STL) in <strong>hauchdünne Scheiben (Schichten)</strong> schneidet und daraus eine Befehlsliste für den Drucker macht, den <strong>G-Code</strong>. Im Slicer stellst du ein, <strong>wie</strong> gedruckt wird: Material, Schichthöhe, Füllung, Stützen.</p>
+<h2>Bekannte Slicer (alle kostenlos)</h2>
+<ul>
+<li><strong>Bambu Studio</strong> – für Bambu-Lab-Drucker</li>
+<li><strong>PrusaSlicer</strong> – für Prusa, sehr ausgereift</li>
+<li><strong>OrcaSlicer</strong> – Ableger von Bambu Studio, für viele Marken</li>
+<li><strong>Cura</strong> – für viele Marken, z. B. Creality</li>
+</ul>
+<p>Nimm am besten den Slicer, den der Hersteller deines Druckers empfiehlt – dort sind die Profile schon fertig.</p>
+<h2>Die wichtigsten Einstellungen</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Einstellung</th>
+<th>Bedeutung</th>
+<th>Mehr</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Schichthöhe</td>
+<td>wie dick jede Schicht ist</td>
+<td><a href="#n-grundlagen-layerhoehe">Layerhöhe</a></td>
+</tr>
+<tr>
+<td>Wände / Perimeter</td>
+<td>wie viele Außenlinien</td>
+<td><a href="#n-grundlagen-infill-waende">Infill &amp; Wände</a></td>
+</tr>
+<tr>
+<td>Infill</td>
+<td>Füllung innen</td>
+<td><a href="#n-grundlagen-infill-waende">Infill &amp; Wände</a></td>
+</tr>
+<tr>
+<td>Stützen</td>
+<td>Gerüst für Überhänge</td>
+<td><a href="#n-grundlagen-stuetzstrukturen">Stützstrukturen</a></td>
+</tr>
+<tr>
+<td>Filament-Profil</td>
+<td>Temperaturen für das Material</td>
+<td><a href="#n-filamente-vergleich">Filamente</a></td>
+</tr>
+<tr>
+<td>Ausrichtung</td>
+<td>wie das Teil auf dem Bett liegt</td>
+<td><a href="#n-code-cad-konstruieren-fuer-3d-druck">Konstruieren für 3D-Druck</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2>Tipp</h2>
+<p>Schau dir vor dem Druck die <strong>Vorschau</strong> an. Dort siehst du jede Schicht und erkennst Probleme (fehlende Stützen, Teile in der Luft), bevor du Filament verschwendest.</p>
+<h2>Merke</h2>
+<blockquote>
+<p>STL rein → Einstellungen wählen → Vorschau prüfen → G-Code an den Drucker.</p>
+</blockquote><p class="up"><a href="#s2">↑ ⚙️ Grundbegriffe</a></p></div></details><details class="nug" id="n-grundlagen-layerhoehe">
+<summary><span class="t">Layerhöhe (Schichthöhe)</span><span class="d">Schichtdicke</span></summary>
+<div class="body"><p><strong>In 30 Sekunden:</strong> Die Layerhöhe ist die <strong>Dicke jeder einzelnen Schicht</strong>. Dünne Schichten = feiner, aber langsamer. Dicke Schichten = schneller, aber man sieht die Stufen deutlicher.</p>
+<h2>Richtwerte für eine 0,4-mm-Düse</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Layerhöhe</th>
+<th>Einsatz</th>
+<th>Druckzeit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0,08–0,12 mm</td>
+<td>sehr fein, Figuren, Schrift</td>
+<td>sehr lang</td>
+</tr>
+<tr>
+<td><strong>0,16–0,20 mm</strong></td>
+<td><strong>Standard für fast alles</strong></td>
+<td>normal</td>
+</tr>
+<tr>
+<td>0,24–0,28 mm</td>
+<td>schnelle, grobe Zweckteile</td>
+<td>kurz</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Faustregel:</strong> maximal etwa <strong>75 % des Düsendurchmessers</strong> (bei 0,4 mm also bis ca. 0,3 mm).</p>
+<h2>Was ändert sich noch?</h2>
+<ul>
+<li><strong>Festigkeit:</strong> Etwas dickere Schichten (0,2–0,28 mm) halten oft sogar <strong>besser</strong> zusammen als sehr dünne.</li>
+<li><strong>Schräge Flächen:</strong> Bei flachen Schrägen sieht man bei dicken Schichten Treppenstufen.</li>
+<li><strong>Variable Layerhöhe:</strong> Manche Slicer nutzen automatisch dünne Schichten nur dort, wo es nötig ist.</li>
+</ul>
+<h2>Merke</h2>
+<blockquote>
+<p>0,2 mm passt fast immer. Feiner nur, wenn es schön sein muss.</p>
+</blockquote><p class="up"><a href="#s2">↑ ⚙️ Grundbegriffe</a></p></div></details><details class="nug" id="n-grundlagen-infill-waende">
+<summary><span class="t">Infill und Wände</span><span class="d">was ein Teil stabil macht</span></summary>
+<div class="body"><p><strong>In 30 Sekunden:</strong> Druckteile sind innen <strong>nicht massiv</strong>. Außen gibt es feste <strong>Wände</strong> (Perimeter) und oben/unten feste <strong>Deckschichten</strong>. Innen ist ein Gitter, das <strong>Infill</strong>. Die Prozentzahl gibt an, wie dicht dieses Gitter ist.</p>
+<h2>Wichtigste Erkenntnis</h2>
+<blockquote>
+<p><strong>Die Festigkeit kommt vor allem aus den Wänden, nicht aus dem Infill.</strong>
+Lieber 4 Wände und 20 % Infill als 2 Wände und 60 % Infill.</p>
+</blockquote>
+<h2>Richtwerte</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Teil</th>
+<th>Wände</th>
+<th>Infill</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Deko, Prototyp</td>
+<td>2</td>
+<td>10–15 %</td>
+</tr>
+<tr>
+<td><strong>normales Zweckteil</strong></td>
+<td><strong>3</strong></td>
+<td><strong>15–25 %</strong></td>
+</tr>
+<tr>
+<td>belastetes Teil (Halter, Haken)</td>
+<td>4–6</td>
+<td>30–50 %</td>
+</tr>
+<tr>
+<td>maximal stabil</td>
+<td>6+</td>
+<td>50–100 %</td>
+</tr>
+</tbody>
+</table></div>
+<p>Mehr als ~50 % Infill bringt meist wenig zusätzliche Festigkeit, kostet aber viel Zeit und Material.</p>
+<h2>Infill-Muster</h2>
+<ul>
+<li><strong>Gyroid:</strong> wellenförmig, in alle Richtungen gleich stabil – guter Standard</li>
+<li><strong>Grid / Rectilinear:</strong> einfach, schnell</li>
+<li><strong>Cubic / Adaptive Cubic:</strong> stabil, spart Material</li>
+<li><strong>Lightning:</strong> nur als Stütze für die Deckschicht, für Deko-Teile</li>
+</ul>
+<h2>Merke</h2>
+<blockquote>
+<p>3 Wände, 20 % Gyroid = guter Start. Mehr Halt? Erst Wände erhöhen.</p>
+</blockquote><p class="up"><a href="#s2">↑ ⚙️ Grundbegriffe</a></p></div></details><details class="nug" id="n-grundlagen-stuetzstrukturen">
+<summary><span class="t">Stützstrukturen (Support)</span><span class="d">Überhänge und die 45°-Regel</span></summary>
+<div class="body"><p><strong>In 30 Sekunden:</strong> Der Drucker kann nicht in die Luft drucken. Wenn ein Teil <strong>überhängt</strong> (z. B. ein waagerechter Arm), braucht es darunter ein <strong>Gerüst</strong>, die Stützstruktur. Nach dem Druck bricht man sie ab.</p>
+<h2>Die 45°-Regel</h2>
+<ul>
+<li>Überhänge bis etwa <strong>45° von der Senkrechten</strong> gehen ohne Stützen.</li>
+<li>Flacher als 45° → Stützen nötig.</li>
+<li><strong>Brücken</strong> (waagerecht zwischen zwei Punkten) gehen oft ohne Stützen, wenn sie nicht zu lang sind (bis ca. 3–5 cm).</li>
+</ul>
+<pre><code>  OK         grenzwertig      Stütze nötig
+  │╲          │ ╲               │‾‾‾‾‾‾
+  │ ╲ 45°     │  ╲  60°         │  90°
+</code></pre>
+<h2>Arten</h2>
+<ul>
+<li><strong>Normale Stützen:</strong> Gitter unter dem Überhang. Stabil, aber hinterlässt Spuren.</li>
+<li><strong>Baumstützen (Tree):</strong> wachsen wie Äste. Sparen Material, lassen sich leichter entfernen – meist die bessere Wahl.</li>
+</ul>
+<h2>Besser: Stützen vermeiden</h2>
+<ul>
+<li>Teil <strong>anders hinlegen</strong> (drehen)</li>
+<li>Im Modell <strong>Fasen (45°-Schrägen)</strong> statt waagerechter Kanten verwenden</li>
+<li>Teil <strong>teilen</strong> und später zusammenkleben oder -schrauben
+→ Siehe <a href="#n-code-cad-konstruieren-fuer-3d-druck">Konstruieren für 3D-Druck</a></li>
+</ul>
+<h2>Merke</h2>
+<blockquote>
+<p>Steiler als 45° geht von allein. Flacher → Stütze oder Teil drehen.</p>
+</blockquote><p class="up"><a href="#s2">↑ ⚙️ Grundbegriffe</a></p></div></details><details class="nug" id="n-grundlagen-duese">
+<summary><span class="t">Die Düse</span><span class="d">Größen, Material, Wartung</span></summary>
+<div class="body"><p><strong>In 30 Sekunden:</strong> Die Düse ist die kleine Metallspitze, aus der der geschmolzene Kunststoff kommt. Standard ist <strong>0,4 mm</strong> Durchmesser aus <strong>Messing</strong>. Größe und Material kann man wechseln.</p>
+<h2>Durchmesser</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Düse</th>
+<th>Wofür</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0,2 mm</td>
+<td>sehr feine Details, sehr langsam</td>
+</tr>
+<tr>
+<td><strong>0,4 mm</strong></td>
+<td><strong>Standard, passt für fast alles</strong></td>
+</tr>
+<tr>
+<td>0,6 mm</td>
+<td>schneller, stabiler, gut für Zweckteile und CF-Filament</td>
+</tr>
+<tr>
+<td>0,8 mm</td>
+<td>sehr schnell, grob, große Teile</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Material</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Material</th>
+<th>Für</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Messing</strong></td>
+<td>PLA, PETG, ASA, TPU – leitet Wärme gut, aber weich</td>
+</tr>
+<tr>
+<td><strong>Gehärteter Stahl</strong></td>
+<td><strong>CF-Filamente, Glow, Metall-PLA, Holz</strong> – verschleißfest</td>
+</tr>
+<tr>
+<td>Edelstahl</td>
+<td>lebensmittelnahe Anwendungen</td>
+</tr>
+<tr>
+<td>Rubin/Wolframkarbid-Spitze</td>
+<td>sehr langlebig, teuer</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Wartung</h2>
+<ul>
+<li>Verstopfung erkennst du an dünnen, lückenhaften Linien oder Klicken im Extruder. → <a href="#n-fehler-typische-fehler">Typische Fehler</a></li>
+<li><strong>Cold Pull:</strong> Filament heiß einführen, auf ca. 90–130 °C abkühlen lassen, kräftig herausziehen – der Dreck kommt mit.</li>
+<li>Düsen sind <strong>Verschleißteile</strong> (ein paar Euro). Ersatz bereithalten.</li>
+</ul>
+<h2>Merke</h2>
+<blockquote>
+<p>0,4 mm Messing für den Anfang. Bei CF-Filament → gehärtete Düse, 0,6 mm.</p>
+</blockquote><p class="up"><a href="#s2">↑ ⚙️ Grundbegriffe</a></p></div></details><details class="nug" id="n-grundlagen-druckbett">
+<summary><span class="t">Druckbett und erste Schicht</span><span class="d">Haftung und erste Schicht</span></summary>
+<div class="body"><p><strong>In 30 Sekunden:</strong> Das Druckbett ist die beheizte Platte, auf der das Teil entsteht. <strong>Die erste Schicht entscheidet über Erfolg oder Misserfolg.</strong> Haftet sie nicht, löst sich das Teil und du bekommst „Spaghetti“.</p>
+<h2>Oberflächen</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Platte</th>
+<th>Eigenschaften</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>PEI glatt</strong></td>
+<td>glatte Unterseite, starke Haftung – bei PETG Klebestift als Trennmittel</td>
+</tr>
+<tr>
+<td><strong>PEI strukturiert (texturiert)</strong></td>
+<td>raue Unterseite, Teile lösen sich nach dem Abkühlen fast von selbst – <strong>sehr einsteigerfreundlich</strong></td>
+</tr>
+<tr>
+<td>Glas</td>
+<td>sehr glatt, eher altmodisch</td>
+</tr>
+</tbody>
+</table></div>
+<p>Die meisten Platten sind <strong>Federstahl mit Magnet</strong>: abnehmen, leicht biegen, Teil springt ab.</p>
+<h2>Damit es hält</h2>
+<ol>
+<li><strong>Sauber halten!</strong> Fingerfett ist der Haftungskiller Nr. 1. Platte mit <strong>Spülmittel und warmem Wasser</strong> waschen, zwischendurch mit Isopropanol (IPA) abwischen. Nicht mit den Fingern auf die Druckfläche fassen.</li>
+<li><strong>Richtige Betttemperatur</strong> für das Material (siehe <a href="#n-filamente-vergleich">Filamente</a>).</li>
+<li><strong>Z-Offset richtig:</strong> Die Düse muss den ersten Layer leicht <strong>andrücken</strong>. → <a href="#n-grundlagen-kalibrierung">Kalibrierung</a></li>
+<li>Bei großen Teilen oder ASA: <strong>Brim</strong> (Krempe) im Slicer aktivieren – ein flacher Rand, der das Teil festhält.</li>
+</ol>
+<h2>Erste Schicht prüfen</h2>
+<ul>
+<li>✅ Linien leicht platt gedrückt, berühren sich, glatte Fläche</li>
+<li>❌ Runde, lose Linien mit Lücken → Düse zu hoch</li>
+<li>❌ Durchsichtig dünn, rau, Düse kratzt → Düse zu tief</li>
+</ul>
+<h2>Merke</h2>
+<blockquote>
+<p>Saubere Platte + richtiger Abstand = 90 % aller Haftungsprobleme gelöst.</p>
+</blockquote><p class="up"><a href="#s2">↑ ⚙️ Grundbegriffe</a></p></div></details><details class="nug" id="n-grundlagen-kalibrierung">
+<summary><span class="t">Kalibrierung</span><span class="d">Drucker genau einstellen</span></summary>
+<div class="body"><p><strong>In 30 Sekunden:</strong> Kalibrieren heißt, den Drucker so einzustellen, dass er <strong>genau</strong> druckt. Moderne Drucker (z. B. Bambu Lab, Prusa) erledigen das Meiste <strong>automatisch</strong> per Knopfdruck. Trotzdem hilft es zu wissen, was dahintersteckt.</p>
+<h2>Die wichtigsten Kalibrierungen</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Was</th>
+<th>Bedeutung</th>
+<th>Automatisch bei modernen Druckern?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Bett-Leveling</strong></td>
+<td>Bett vermessen, damit überall gleicher Abstand zur Düse ist</td>
+<td>meist ja</td>
+</tr>
+<tr>
+<td><strong>Z-Offset</strong></td>
+<td>Abstand Düse ↔ Bett bei der ersten Schicht</td>
+<td>meist ja</td>
+</tr>
+<tr>
+<td><strong>Vibrationsausgleich (Input Shaping)</strong></td>
+<td>verhindert Wellen an Kanten bei hoher Geschwindigkeit</td>
+<td>meist ja</td>
+</tr>
+<tr>
+<td><strong>Flussrate (Flow)</strong></td>
+<td>wie viel Kunststoff rauskommt</td>
+<td>teils</td>
+</tr>
+<tr>
+<td><strong>Pressure Advance / Linear Advance</strong></td>
+<td>Druck in der Düse bei Tempowechsel ausgleichen – saubere Ecken</td>
+<td>teils</td>
+</tr>
+<tr>
+<td><strong>Temperatur</strong></td>
+<td>beste Temperatur für ein bestimmtes Filament</td>
+<td>nein → Temperaturturm</td>
+</tr>
+<tr>
+<td><strong>Einzug (Retraction)</strong></td>
+<td>gegen Fäden zwischen Teilen</td>
+<td>nein → Testdruck</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Wann kalibrieren?</h2>
+<ul>
+<li>Beim <strong>ersten Einrichten</strong></li>
+<li>Bei <strong>neuem Filament</strong> (anderes Material oder anderer Hersteller): Flow und ggf. Temperatur</li>
+<li>Nach <strong>Düsenwechsel</strong> oder Umbau</li>
+<li>Wenn die erste Schicht plötzlich schlecht aussieht</li>
+</ul>
+<h2>Testdrucke, die helfen</h2>
+<ul>
+<li><strong>Temperaturturm:</strong> druckt Stufen bei verschiedenen Temperaturen – die schönste Stufe gewinnt</li>
+<li><strong>Kalibrierwürfel (20 mm):</strong> nachmessen mit Messschieber, ob die Maße stimmen</li>
+<li><strong>Retraction-Test:</strong> zwei Türmchen nebeneinander – zieht es Fäden?</li>
+</ul>
+<h2>Werkzeug-Tipp</h2>
+<p>Ein <strong>digitaler Messschieber</strong> (ca. 20–30 €) ist für Code-CAD Pflicht: Du misst damit Teile auf dem Hof aus und prüfst deine Drucke.</p>
+<h2>Merke</h2>
+<blockquote>
+<p>Automatische Kalibrierung laufen lassen, bei neuem Filament Flow prüfen, Messschieber kaufen.</p>
+</blockquote><p class="up"><a href="#s2">↑ ⚙️ Grundbegriffe</a></p></div></details></section>
+<section id="s3"><h2>💻 Code-CAD (Modelle mit Claude)</h2><details class="nug" id="n-code-cad-was-ist-code-cad">
+<summary><span class="t">Was ist Code-CAD?</span><span class="d">Modelle als Text</span></summary>
+<div class="body"><p><strong>In 30 Sekunden:</strong> Normalerweise zeichnet man 3D-Modelle mit der Maus (z. B. Fusion 360, Tinkercad). Bei <strong>Code-CAD</strong> beschreibt man das Modell stattdessen <strong>als Text</strong>: „Ein Würfel 40 × 20 × 5 mm, darin ein Loch mit 6 mm Durchmesser.“ Der Computer baut daraus die Form. Das Tolle daran: <strong>Claude kann diesen Code für dich schreiben.</strong></p>
+<h2>Warum das gut zu dir passt</h2>
+<ul>
+<li>Du beschreibst auf Deutsch, was du brauchst, und Claude schreibt den Code</li>
+<li><strong>Maße ändern = eine Zahl ändern.</strong> Der Halter soll für ein 32-mm-Rohr statt 28 mm passen? Eine Zahl tauschen, fertig.</li>
+<li>Kein mühsames Lernen einer komplizierten Zeichen-Oberfläche</li>
+<li>Der Code ist eine kleine Textdatei, leicht zu speichern und wiederzuverwenden</li>
+</ul>
+<h2>Die zwei bekanntesten Werkzeuge</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th><a href="#n-code-cad-openscad">OpenSCAD</a></th>
+<th><a href="#n-code-cad-cadquery">CadQuery</a></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sprache</td>
+<td>eigene, sehr einfache</td>
+<td>Python</td>
+</tr>
+<tr>
+<td>Installation</td>
+<td>ein Programm, fertig</td>
+<td>Python nötig</td>
+</tr>
+<tr>
+<td>Vorschau</td>
+<td>direkt im Programm</td>
+<td>über Zusatzprogramm (CQ-Editor)</td>
+</tr>
+<tr>
+<td>Rundungen/Fasen</td>
+<td>eher umständlich</td>
+<td>sehr gut</td>
+</tr>
+<tr>
+<td>Empfehlung</td>
+<td><strong>zum Einstieg</strong></td>
+<td>wenn es komplexer wird</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Grenzen</h2>
+<ul>
+<li>Organische Formen (Figuren, Tiere, Gesichter) gehen schlecht – dafür lieber fertige Modelle herunterladen (z. B. Printables, MakerWorld, Thingiverse)</li>
+<li>Man muss die Form <strong>gut beschreiben und messen</strong> können</li>
+</ul>
+<h2>Merke</h2>
+<blockquote>
+<p>Code-CAD = Modell als Rezept. Du lieferst die Maße, Claude schreibt das Rezept.</p>
+</blockquote><p class="up"><a href="#s3">↑ 💻 Code-CAD (Modelle mit Claude)</a></p></div></details><details class="nug" id="n-code-cad-openscad">
+<summary><span class="t">OpenSCAD – erste Schritte</span><span class="d">Grundbausteine + Beispiel</span></summary>
+<div class="body"><p><strong>In 30 Sekunden:</strong> OpenSCAD ist ein kostenloses Programm (openscad.org). Links schreibst du Code, rechts siehst du das 3D-Modell. Mit <strong>F5</strong> gibt es eine schnelle Vorschau, mit <strong>F6</strong> wird das Modell fertig berechnet, danach exportierst du es als <strong>STL</strong>.</p>
+<h2>Die Grundbausteine</h2>
+<pre><code class="language-openscad">cube([40, 20, 5]);          // Quader: Länge, Breite, Höhe in mm
+cylinder(h = 10, d = 6);    // Zylinder: Höhe 10, Durchmesser 6
+sphere(d = 20);             // Kugel
+</code></pre>
+<h2>Verschieben und Drehen</h2>
+<pre><code class="language-openscad">translate([10, 0, 0]) cube(5);   // 10 mm nach rechts verschieben
+rotate([0, 90, 0]) cylinder(h=20, d=5);  // um 90° kippen
+</code></pre>
+<h2>Formen kombinieren</h2>
+<pre><code class="language-openscad">union()        { ... }   // zusammenfügen
+difference()   { ... }   // erstes Teil minus alle anderen (= Löcher bohren)
+intersection() { ... }   // nur die Schnittmenge
+</code></pre>
+<h2>Beispiel: Platte mit zwei Schraubenlöchern</h2>
+<pre><code class="language-openscad">// --- Parameter (hier änderst du die Maße) ---
+laenge  = 60;
+breite  = 25;
+dicke   = 4;
+loch_d  = 4.5;   // für M4-Schrauben etwas größer als 4
+abstand = 8;     // Lochmitte vom Rand
+
+$fn = 64;        // wie rund Kreise werden
+
+difference() {
+    cube([laenge, breite, dicke]);
+    // Loch links
+    translate([abstand, breite/2, -1]) cylinder(h = dicke + 2, d = loch_d);
+    // Loch rechts
+    translate([laenge - abstand, breite/2, -1]) cylinder(h = dicke + 2, d = loch_d);
+}
+</code></pre>
+<p><strong>Trick:</strong> Die Löcher sind etwas länger (<code>dicke + 2</code>) und starten bei <code>-1</code>. So schneiden sie sauber ganz durch und es bleibt keine hauchdünne Haut stehen.</p>
+<h2>Nützliche Tipps</h2>
+<ul>
+<li><code>$fn = 64;</code> → runde Kreise. Ohne das werden Kreise eckig.</li>
+<li><code>//</code> leitet einen Kommentar ein – praktisch für Notizen.</li>
+<li>Im <strong>Customizer</strong> (Menü <em>Fenster → Customizer</em>) erscheinen die Parameter als Schieberegler.</li>
+<li>Bibliothek <strong>BOSL2</strong> bringt Rundungen, Fasen, Gewinde und vieles mehr.</li>
+</ul>
+<h2>Merke</h2>
+<blockquote>
+<p>cube, cylinder, translate, difference – damit baust du schon 80 % aller Hofteile.</p>
+</blockquote><p class="up"><a href="#s3">↑ 💻 Code-CAD (Modelle mit Claude)</a></p></div></details><details class="nug" id="n-code-cad-cadquery">
+<summary><span class="t">CadQuery – Code-CAD mit Python</span><span class="d">Code-CAD mit Python</span></summary>
+<div class="body"><p><strong>In 30 Sekunden:</strong> CadQuery ist eine Python-Bibliothek. Sie arbeitet ähnlich wie ein „richtiges“ CAD-Programm: Du zeichnest eine Fläche, ziehst sie hoch, wählst Kanten aus und rundest sie ab. Besonders <strong>Fasen und Rundungen</strong> gehen viel leichter als in OpenSCAD.</p>
+<h2>Installation (kurz)</h2>
+<ul>
+<li>Python installieren, dann <code>pip install cadquery</code></li>
+<li>Zum Anschauen: <strong>CQ-Editor</strong> oder die Erweiterung <em>OCP CAD Viewer</em> für VS Code</li>
+<li>Wenn das zu viel Technik ist: Bleib bei <a href="#n-code-cad-openscad">OpenSCAD</a> – völlig in Ordnung.</li>
+</ul>
+<h2>Beispiel: Platte mit Löchern und abgerundeten Ecken</h2>
+<pre><code class="language-python">import cadquery as cq
+
+laenge, breite, dicke = 60, 25, 4
+loch_d = 4.5
+
+teil = (
+    cq.Workplane(&quot;XY&quot;)
+    .box(laenge, breite, dicke)
+    .edges(&quot;|Z&quot;).fillet(3)               # senkrechte Kanten abrunden
+    .faces(&quot;&gt;Z&quot;).workplane()             # auf die Oberseite
+    .rarray(laenge - 16, 1, 2, 1)        # zwei Punkte im Abstand
+    .hole(loch_d)                        # Durchgangslöcher
+)
+
+cq.exporters.export(teil, &quot;platte.stl&quot;)
+</code></pre>
+<h2>Wann CadQuery statt OpenSCAD?</h2>
+<ul>
+<li>viele Rundungen und Fasen</li>
+<li>Teile, die genauer an echte CAD-Programme übergeben werden sollen (<strong>STEP-Datei</strong>)</li>
+<li>wenn du sowieso Python hast</li>
+</ul>
+<h2>Merke</h2>
+<blockquote>
+<p>CadQuery = mächtiger, aber mehr Technik. Für den Anfang reicht OpenSCAD.</p>
+</blockquote><p class="up"><a href="#s3">↑ 💻 Code-CAD (Modelle mit Claude)</a></p></div></details><details class="nug" id="n-code-cad-workflow-mit-claude">
+<summary><span class="t">Arbeitsablauf: Modelle mit Claude bauen</span><span class="d">messen, beschreiben, drucken</span></summary>
+<div class="body"><p><strong>In 30 Sekunden:</strong> Du <strong>misst</strong>, <strong>beschreibst</strong> und <strong>prüfst</strong>. Claude <strong>schreibt den Code</strong>. Dann druckst du und passt nach.</p>
+<h2>Schritt für Schritt</h2>
+<ol>
+<li><strong>Messen:</strong> Mit dem Messschieber das Gegenstück ausmessen (Rohrdurchmesser, Schraubenabstand, Wandstärke). Foto mit Zollstock daneben hilft.</li>
+<li><strong>Beschreiben:</strong> Sag Claude, was das Teil tun soll, nicht nur wie es aussieht.</li>
+<li><strong>Code bekommen:</strong> Claude schreibt OpenSCAD-Code mit den Maßen als Parameter oben.</li>
+<li><strong>Ansehen:</strong> Code in OpenSCAD einfügen, <strong>F5</strong> drücken. Passt die Form?</li>
+<li><strong>Exportieren:</strong> <strong>F6</strong>, dann <em>Datei → Exportieren → STL</em>.</li>
+<li><strong>Slicen:</strong> STL im Slicer öffnen, Material und Ausrichtung wählen, Vorschau prüfen.</li>
+<li><strong>Drucken und testen</strong></li>
+<li><strong>Nachbessern:</strong> „Das Loch ist 0,3 mm zu klein“ → Claude ändert den Parameter.</li>
+</ol>
+<h2>So beschreibst du ein Teil gut</h2>
+<p><strong>Schlecht:</strong> „Mach mir einen Halter.“</p>
+<p><strong>Gut:</strong></p>
+<blockquote>
+<p>„Ich brauche einen Halter für einen Besenstiel (Durchmesser 24 mm) an einer Holzwand im Stall. Er soll mit zwei Spax-Schrauben 4 mm angeschraubt werden. Der Besen soll von vorne einrasten. Druck in PETG, hängt drinnen. Bitte OpenSCAD mit Parametern.“</p>
+</blockquote>
+<p>Enthalten sind: <strong>Zweck, Maße, Befestigung, Material, Umgebung.</strong></p>
+<h2>Checkliste für deine Beschreibung</h2>
+<ul>
+<li>[ ] Wofür ist das Teil?</li>
+<li>[ ] Wichtige Maße (gemessen!)</li>
+<li>[ ] Wie wird es befestigt? (Schrauben, Kabelbinder, Kleben, Klemmen)</li>
+<li>[ ] Welche Kräfte? (hängt etwas Schweres dran? wird draufgetreten?)</li>
+<li>[ ] Drinnen oder draußen? Sonne? Nässe?</li>
+<li>[ ] Wie groß ist dein Druckbett?</li>
+</ul>
+<h2>Tipp: erst ein Probestück</h2>
+<p>Bei Passungen (z. B. Klemme auf Rohr) erst nur einen <strong>schmalen Ring</strong> drucken. Kostet 5 Minuten statt 2 Stunden und zeigt, ob das Maß stimmt.</p>
+<h2>Merke</h2>
+<blockquote>
+<p>Messen → beschreiben → ansehen → drucken → nachbessern.</p>
+</blockquote><p class="up"><a href="#s3">↑ 💻 Code-CAD (Modelle mit Claude)</a></p></div></details><details class="nug" id="n-code-cad-konstruieren-fuer-3d-druck">
+<summary><span class="t">Konstruieren für den 3D-Druck</span><span class="d">Toleranzen, Ausrichtung, Gewinde</span></summary>
+<div class="body"><p><strong>In 30 Sekunden:</strong> Ein Teil, das im Computer gut aussieht, druckt nicht automatisch gut. Ein paar Regeln machen Teile <strong>stabiler, genauer und ohne Stützen</strong> druckbar.</p>
+<h2>1. Schichten sind die Schwachstelle</h2>
+<p>Ein Druckteil ist wie ein <strong>Stapel Blätter</strong>: In der Fläche stabil, aber die Schichten können sich voneinander lösen.
+→ <strong>Teil so hinlegen, dass die Kraft entlang der Schichten wirkt, nicht quer dazu.</strong></p>
+<p><em>Beispiel:</em> Ein Haken, der stehend gedruckt wird, bricht am Bogen leicht ab. Liegend gedruckt hält er viel mehr.</p>
+<h2>2. Toleranzen (Spiel)</h2>
+<p>Gedruckte Teile sind nie ganz exakt. <strong>Löcher werden meist etwas kleiner</strong>, Außenmaße etwas größer.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Passung</th>
+<th>Spiel (gesamt)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>fest gepresst</td>
+<td>0–0,1 mm</td>
+</tr>
+<tr>
+<td><strong>steckbar, ohne Wackeln</strong></td>
+<td><strong>0,2–0,3 mm</strong></td>
+</tr>
+<tr>
+<td>locker, beweglich</td>
+<td>0,4–0,5 mm</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Beispiel:</em> Für ein 24-mm-Rohr ein Loch mit 24,3 mm planen.</p>
+<h2>3. Überhänge vermeiden</h2>
+<ul>
+<li>Waagerechte Unterseiten → durch <strong>45°-Fasen</strong> ersetzen</li>
+<li>Löcher in der Seitenwand → oben spitz („Tropfenform“) machen, dann druckt es ohne Stütze
+→ <a href="#n-grundlagen-stuetzstrukturen">Stützstrukturen</a></li>
+</ul>
+<h2>4. Ecken abrunden</h2>
+<p>Scharfe Innenecken sind Sollbruchstellen. Eine kleine <strong>Rundung oder Fase</strong> (1–3 mm) macht Teile deutlich stabiler.</p>
+<h2>5. Wandstärken</h2>
+<ul>
+<li>Minimum: ca. <strong>2 Linienbreiten</strong> (bei 0,4 mm Düse ≈ 0,8–1 mm)</li>
+<li>Für Zweckteile: <strong>2–4 mm</strong></li>
+<li>Statt alles dicker zu machen: <strong>Rippen</strong> an der richtigen Stelle</li>
+</ul>
+<h2>6. Schrauben und Gewinde</h2>
+<ul>
+<li>Gedruckte Gewinde sind schwach und nutzen sich ab.</li>
+<li>Besser: <strong>Mutter einlegen</strong> (sechseckige Tasche im Modell) oder <strong>Einschmelzmuttern (Heat-Set-Inserts)</strong> mit dem Lötkolben einsetzen.</li>
+<li>Für Holzschrauben: Loch ca. 0,5 mm größer als Schraube, Senkung für den Kopf.</li>
+</ul>
+<h2>Merke</h2>
+<blockquote>
+<p>Kraft entlang der Schichten, 0,3 mm Spiel, 45°-Fasen, Ecken runden, Muttern statt gedruckter Gewinde.</p>
+</blockquote><p class="up"><a href="#s3">↑ 💻 Code-CAD (Modelle mit Claude)</a></p></div></details></section>
+<section id="s4"><h2>🛠️ Fehler &amp; Lösungen</h2><details class="nug" id="n-fehler-typische-fehler">
+<summary><span class="t">Typische Druckfehler und was hilft</span><span class="d">Warping, Stringing, Elefantenfuß &amp; Co.</span></summary>
+<div class="body"><p>Jeder Fehler mit: <strong>So sieht’s aus → Ursache → Lösung.</strong></p>
+<hr />
+<h2>Teil haftet nicht / löst sich (Spaghetti)</h2>
+<p><strong>So sieht’s aus:</strong> Erste Schicht hält nicht, Teil verrutscht, am Ende ein Knäuel aus Plastikfäden.
+<strong>Ursache:</strong> schmutziges Bett, Düse zu hoch, Bett zu kalt.
+<strong>Lösung:</strong> Platte mit Spüli waschen, Z-Offset prüfen, Betttemperatur prüfen, Brim nutzen. → <a href="#n-grundlagen-druckbett">Druckbett</a></p>
+<hr />
+<h2>Warping (Ecken heben sich)</h2>
+<p><strong>So sieht’s aus:</strong> Ecken biegen sich vom Bett hoch, besonders bei großen, flachen Teilen.
+<strong>Ursache:</strong> Kunststoff schrumpft beim Abkühlen. Typisch bei ASA/ABS, auch bei PETG.
+<strong>Lösung:</strong> Gehäuse/Drucker geschlossen halten, kein Luftzug, Brim, höhere Betttemperatur, scharfe Ecken im Modell abrunden.</p>
+<hr />
+<h2>Stringing</h2>
+<p><strong>So sieht’s aus:</strong> Feine Fäden wie Spinnweben zwischen Teilen.
+<strong>Ursache:</strong> Filament tropft beim Leerfahren aus der Düse. Feuchtes Filament verstärkt das.
+<strong>Lösung:</strong> Filament trocknen, Temperatur 5–10 °C senken, Einzug (Retraction) erhöhen. Kleine Fäden mit Heißluftföhn kurz anblasen.</p>
+<hr />
+<h2>Elefantenfuß</h2>
+<p><strong>So sieht’s aus:</strong> Die untersten Schichten stehen seitlich etwas über.
+<strong>Ursache:</strong> Erste Schicht zu stark angedrückt, Bett zu heiß.
+<strong>Lösung:</strong> Z-Offset minimal erhöhen, Betttemperatur etwas senken, im Slicer „Elefantenfuß-Kompensation“ nutzen oder im Modell eine kleine Fase an der Unterkante.</p>
+<hr />
+<h2>Unterextrusion (Lücken, dünne Linien)</h2>
+<p><strong>So sieht’s aus:</strong> Löchrige Wände, schwammige Oberfläche, Linien berühren sich nicht.
+<strong>Ursache:</strong> teilweise verstopfte Düse, zu schnell, zu kalt, Spule hakt, Filament feucht.
+<strong>Lösung:</strong> Spule frei laufen lassen, Temperatur erhöhen, langsamer drucken, Düse reinigen (Cold Pull) oder tauschen. → <a href="#n-grundlagen-duese">Düse</a></p>
+<hr />
+<h2>Schichten trennen sich (Delamination)</h2>
+<p><strong>So sieht’s aus:</strong> Teil bricht sauber zwischen zwei Schichten, Risse an hohen Teilen.
+<strong>Ursache:</strong> zu kalt, zu viel Lüfter (besonders ASA/ABS), Luftzug.
+<strong>Lösung:</strong> Düsentemperatur erhöhen, Lüfter reduzieren, Gehäuse schließen.</p>
+<hr />
+<h2>Überhänge hängen durch</h2>
+<p><strong>So sieht’s aus:</strong> Unterseiten von Überhängen sind wellig oder hängen herunter.
+<strong>Ursache:</strong> zu flacher Überhang, zu wenig Kühlung.
+<strong>Lösung:</strong> Stützen aktivieren, Teil drehen, Modell mit 45°-Fasen ändern, Lüfter erhöhen (bei PLA/PETG). → <a href="#n-grundlagen-stuetzstrukturen">Stützstrukturen</a></p>
+<hr />
+<h2>Maße stimmen nicht</h2>
+<p><strong>So sieht’s aus:</strong> Loch zu klein, Teil passt nicht.
+<strong>Ursache:</strong> normale Druckungenauigkeit, Schrumpf, Elefantenfuß.
+<strong>Lösung:</strong> Spiel im Modell einplanen (0,2–0,3 mm), Probestück drucken, Flow kalibrieren. → <a href="#n-code-cad-konstruieren-fuer-3d-druck">Konstruieren für 3D-Druck</a></p>
+<hr />
+<h2>Allgemeiner Tipp</h2>
+<blockquote>
+<p>Wenn etwas schiefgeht: <strong>Foto machen und Claude zeigen.</strong> Mit Bild lässt sich die Ursache meist schnell finden.</p>
+</blockquote><p class="up"><a href="#s4">↑ 🛠️ Fehler &amp; Lösungen</a></p></div></details></section>
+<section id="s5"><h2>🚜 Für den Hof</h2><details class="nug" id="n-hof-teile-fuer-draussen">
+<summary><span class="t">Druckteile für draußen und auf dem Hof</span><span class="d">Material, Bauweise, Sicherheit, Ideen</span></summary>
+<div class="body"><p><strong>In 30 Sekunden:</strong> Draußen kämpfen Druckteile gegen <strong>Sonne (UV + Hitze), Nässe, Frost und Schmutz</strong>. Mit dem richtigen Material und ein paar Regeln halten sie jahrelang.</p>
+<h2>Materialwahl</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Einsatz</th>
+<th>Material</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>dauerhaft draußen, Sonne</td>
+<td><strong><a href="#n-filamente-asa-abs">ASA</a></strong> (beste Wahl)</td>
+</tr>
+<tr>
+<td>draußen, eher Schatten, nass</td>
+<td><strong><a href="#n-filamente-petg">PETG</a></strong></td>
+</tr>
+<tr>
+<td>flexibel draußen (Puffer, Dichtungen)</td>
+<td><strong><a href="#n-filamente-tpu">TPU</a></strong></td>
+</tr>
+<tr>
+<td>nur drinnen, trocken</td>
+<td>PLA geht</td>
+</tr>
+<tr>
+<td><strong>nicht für draußen</strong></td>
+<td>PLA (wird in der Sonne weich)</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Farbe zählt</h2>
+<ul>
+<li><strong>Dunkle Teile</strong> heizen sich in der Sonne stark auf (schwarz kann 70 °C+ erreichen).</li>
+<li><strong>Helle Farben</strong> (weiß, grau, hellgrün) bleiben kühler.</li>
+<li>Schwarzes ASA ist UV-technisch top, weil Ruß UV abblockt – ASA hält die Hitze auch aus.</li>
+</ul>
+<h2>Bauweise für draußen</h2>
+<ul>
+<li><strong>Mehr Wände</strong> (4–5) statt mehr Infill – dichte Außenhaut, weniger Wasser im Inneren</li>
+<li>Infill-Kammern können sich mit Wasser füllen → im Winter <strong>Frostsprengung</strong> möglich. Darum: viele Wände, ggf. 100 % Infill für kleine Teile.</li>
+<li><strong>Edelstahl- oder verzinkte Schrauben</strong> verwenden</li>
+<li>Wasser ablaufen lassen: keine Mulden, in denen Regen stehen bleibt</li>
+</ul>
+<h2>Sicherheit auf dem Hof – bitte ernst nehmen</h2>
+<ul>
+<li>⚠️ <strong>Keine sicherheitsrelevanten Teile drucken:</strong> nichts an Bremsen, Anhängerkupplungen, Hebezeug, Leitern, Absturzsicherung, Zapfwelle.</li>
+<li>⚠️ <strong>Tiere:</strong> Kleinteile, die Tiere abbeißen und fressen können, vermeiden. Tiere knabbern gern an Kunststoff.</li>
+<li>⚠️ <strong>Lebensmittel und Tränken:</strong> Druckteile haben feine Rillen, in denen sich Keime halten. Für Futter/Wasser nur kurzzeitig oder mit lebensmittelechtem Material und gut reinigbar.</li>
+<li>⚠️ <strong>Strom:</strong> Gehäuse für Elektrik (z. B. Weidezaun) sind okay, aber nicht für Netzspannung (230 V) ohne Fachwissen.</li>
+</ul>
+<h2>Gute Ideen für den Hof</h2>
+<ul>
+<li>Halter für Werkzeug, Schläuche, Besen, Gabeln</li>
+<li>Kabel- und Schlauchclips</li>
+<li>Abdeckkappen für Rohre und Pfosten (Regenschutz)</li>
+<li>Ersatzknöpfe und Drehgriffe</li>
+<li>Schilder (Hofladen, Stalltüren, Beschriftungen)</li>
+<li>Torpuffer, Kantenschutz (TPU)</li>
+<li>Halter für Weidezaun-Isolatoren</li>
+<li>Etiketten und Clips für Beete und Pflanzen</li>
+</ul>
+<h2>Merke</h2>
+<blockquote>
+<p>Draußen = ASA (oder PETG), hell, viele Wände, Edelstahlschrauben. Nichts Sicherheitsrelevantes drucken.</p>
+</blockquote><p class="up"><a href="#s5">↑ 🚜 Für den Hof</a></p></div></details></section>
+<section id="s6"><h2>📖 Nachschlagen</h2><details class="nug" id="n-glossar">
+<summary><span class="t">Glossar – Begriffe von A bis Z</span><span class="d"></span></summary>
+<div class="body"><div class="tw"><table>
+<thead>
+<tr>
+<th>Begriff</th>
+<th>Erklärung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ABS</strong></td>
+<td>robuster Kunststoff (Lego), nicht UV-fest → <a href="#n-filamente-asa-abs">ASA &amp; ABS</a></td>
+</tr>
+<tr>
+<td><strong>AMS / MMU</strong></td>
+<td>Zusatzgerät für mehrere Filamente/Farben automatisch</td>
+</tr>
+<tr>
+<td><strong>ASA</strong></td>
+<td>wie ABS, aber UV-beständig – für draußen → <a href="#n-filamente-asa-abs">ASA &amp; ABS</a></td>
+</tr>
+<tr>
+<td><strong>Bed Slinger</strong></td>
+<td>Drucker, bei dem das Bett vor- und zurückfährt</td>
+</tr>
+<tr>
+<td><strong>Bowden</strong></td>
+<td>Extruder sitzt am Rahmen, Filament läuft durch einen Schlauch zum Druckkopf</td>
+</tr>
+<tr>
+<td><strong>Brim</strong></td>
+<td>flache Krempe um das Teil für bessere Haftung</td>
+</tr>
+<tr>
+<td><strong>Brücke (Bridge)</strong></td>
+<td>waagerechte Strecke zwischen zwei Stützpunkten in der Luft</td>
+</tr>
+<tr>
+<td><strong>CF</strong></td>
+<td>Carbon Fiber, Kohlefaser-Zusatz → <a href="#n-filamente-carbon-cf">CF-Filamente</a></td>
+</tr>
+<tr>
+<td><strong>Cold Pull</strong></td>
+<td>Reinigungstrick für verstopfte Düsen</td>
+</tr>
+<tr>
+<td><strong>CoreXY</strong></td>
+<td>Bauform: Bett fährt nur nach unten, schnell</td>
+</tr>
+<tr>
+<td><strong>Direct Drive</strong></td>
+<td>Extruder sitzt direkt auf dem Druckkopf, gut für TPU</td>
+</tr>
+<tr>
+<td><strong>Düse (Nozzle)</strong></td>
+<td>Spitze, aus der der Kunststoff kommt → <a href="#n-grundlagen-duese">Düse</a></td>
+</tr>
+<tr>
+<td><strong>Elefantenfuß</strong></td>
+<td>unterste Schichten stehen über → <a href="#n-fehler-typische-fehler">Fehler</a></td>
+</tr>
+<tr>
+<td><strong>Extruder</strong></td>
+<td>schiebt das Filament vorwärts</td>
+</tr>
+<tr>
+<td><strong>Fase</strong></td>
+<td>abgeschrägte Kante (meist 45°)</td>
+</tr>
+<tr>
+<td><strong>FDM / FFF</strong></td>
+<td>Druckverfahren mit geschmolzenem Filament</td>
+</tr>
+<tr>
+<td><strong>Filament</strong></td>
+<td>Kunststoff-Draht auf der Spule, meist 1,75 mm dick</td>
+</tr>
+<tr>
+<td><strong>Flow</strong></td>
+<td>Fließrate, wie viel Material rauskommt</td>
+</tr>
+<tr>
+<td><strong>G-Code</strong></td>
+<td>Befehlssprache für den Drucker, macht der Slicer</td>
+</tr>
+<tr>
+<td><strong>Gyroid</strong></td>
+<td>wellenförmiges, sehr gutes Infill-Muster</td>
+</tr>
+<tr>
+<td><strong>Heat-Set-Insert</strong></td>
+<td>Gewindebuchse aus Messing, die man einschmilzt</td>
+</tr>
+<tr>
+<td><strong>Hotend</strong></td>
+<td>heißer Teil mit Heizblock und Düse</td>
+</tr>
+<tr>
+<td><strong>Infill</strong></td>
+<td>Füllung im Inneren → <a href="#n-grundlagen-infill-waende">Infill &amp; Wände</a></td>
+</tr>
+<tr>
+<td><strong>Input Shaping</strong></td>
+<td>Vibrationsausgleich für schnelle Drucke</td>
+</tr>
+<tr>
+<td><strong>Layer / Layerhöhe</strong></td>
+<td>Schicht / Schichtdicke → <a href="#n-grundlagen-layerhoehe">Layerhöhe</a></td>
+</tr>
+<tr>
+<td><strong>OpenSCAD</strong></td>
+<td>Code-CAD-Programm → <a href="#n-code-cad-openscad">OpenSCAD</a></td>
+</tr>
+<tr>
+<td><strong>Overhang</strong></td>
+<td>Überhang</td>
+</tr>
+<tr>
+<td><strong>PA</strong></td>
+<td>Nylon</td>
+</tr>
+<tr>
+<td><strong>PEI</strong></td>
+<td>Beschichtung der Druckplatte → <a href="#n-grundlagen-druckbett">Druckbett</a></td>
+</tr>
+<tr>
+<td><strong>Perimeter</strong></td>
+<td>Außenwand-Linien</td>
+</tr>
+<tr>
+<td><strong>PETG</strong></td>
+<td>robustes Allround-Filament → <a href="#n-filamente-petg">PETG</a></td>
+</tr>
+<tr>
+<td><strong>PLA</strong></td>
+<td>einfaches Einsteiger-Filament → <a href="#n-filamente-pla">PLA</a></td>
+</tr>
+<tr>
+<td><strong>Pressure Advance</strong></td>
+<td>Druckausgleich für saubere Ecken</td>
+</tr>
+<tr>
+<td><strong>Raft</strong></td>
+<td>dickes Floß unter dem Teil, heute selten nötig</td>
+</tr>
+<tr>
+<td><strong>Retraction</strong></td>
+<td>Filament kurz zurückziehen, gegen Fäden</td>
+</tr>
+<tr>
+<td><strong>Shore</strong></td>
+<td>Härteangabe für flexible Filamente (z. B. 95A)</td>
+</tr>
+<tr>
+<td><strong>Skirt</strong></td>
+<td>Linie um das Teil herum, zum Anlaufen der Düse</td>
+</tr>
+<tr>
+<td><strong>Slicer</strong></td>
+<td>Programm, das STL in G-Code umwandelt → <a href="#n-grundlagen-slicer">Slicer</a></td>
+</tr>
+<tr>
+<td><strong>STEP</strong></td>
+<td>genaues CAD-Austauschformat</td>
+</tr>
+<tr>
+<td><strong>STL</strong></td>
+<td>Dateiformat für 3D-Formen (Dreiecksnetz)</td>
+</tr>
+<tr>
+<td><strong>Stringing</strong></td>
+<td>Fäden zwischen Teilen → <a href="#n-fehler-typische-fehler">Fehler</a></td>
+</tr>
+<tr>
+<td><strong>Support</strong></td>
+<td>Stützstruktur → <a href="#n-grundlagen-stuetzstrukturen">Stützen</a></td>
+</tr>
+<tr>
+<td><strong>3MF</strong></td>
+<td>modernes Dateiformat, speichert auch Slicer-Einstellungen</td>
+</tr>
+<tr>
+<td><strong>TPU</strong></td>
+<td>flexibles Gummi-Filament → <a href="#n-filamente-tpu">TPU</a></td>
+</tr>
+<tr>
+<td><strong>Warping</strong></td>
+<td>Verzug, Ecken heben sich</td>
+</tr>
+<tr>
+<td><strong>Z-Offset</strong></td>
+<td>Abstand Düse zu Bett bei der ersten Schicht</td>
+</tr>
+</tbody>
+</table></div><p class="up"><a href="#s6">↑ 📖 Nachschlagen</a></p></div></details></section>
+</main>
+<footer>Alle Werte sind Richtwerte. Im Zweifel gelten die Angaben auf der Filamentspule bzw. vom Hersteller.</footer>
+<script>
+function openHash(){var h=location.hash.slice(1);if(!h)return;var el=document.getElementById(h);if(el&&el.tagName==="DETAILS"){el.open=true;setTimeout(function(){el.scrollIntoView({block:"start"})},0)}}
+window.addEventListener("hashchange",openHash);openHash();
+var q=document.getElementById("q");
+q.addEventListener("input",function(){var v=q.value.trim().toLowerCase();
+document.querySelectorAll("section").forEach(function(s){var any=false;
+s.querySelectorAll(".nug").forEach(function(n){var hit=!v||n.textContent.toLowerCase().indexOf(v)>-1;n.classList.toggle("hide",!hit);if(hit)any=true;if(v&&hit)n.open=true;if(!v)n.open=false});
+s.classList.toggle("hide",!any)})});
+</script>
+</body>
+</html>
