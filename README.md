@@ -3,7 +3,7 @@
 Kurze Erklärungen rund um den 3D-Druck, gemacht zum Lesen auf dem Handy.
 Jedes Nugget beginnt mit **„In 30 Sekunden“** und endet mit einem **„Merke“**.
 
-📱 **Alles auf einer Seite:** [Lernnuggets als Webseite](https://feuerwehrbetziesdorf.github.io/3d-druck-lernen/)
+📱 **Alles auf einer Seite:** [Lernnuggets als Webseite](https://feuerwehrbetziesdorf.github.io/3D-Druck-lernen/)
 
 **Neu hier?** Lies in dieser Reihenfolge:
 1. [Wie funktioniert ein 3D-Drucker?](grundlagen/wie-funktioniert-3d-druck.md)
